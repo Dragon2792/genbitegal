@@ -4,6 +4,7 @@ import Link from "next/link";
 import { prisma } from "@/lib/prisma";
 import { redirect } from "next/navigation";
 import Image from "next/image";
+import SubmitButton from "@/components/SubmitButton";
 
 export default async function EditAlbumPage({ params }: { params: Promise<{ id: string }> }) {
   const resolvedParams = await params;

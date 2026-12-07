@@ -9,6 +9,7 @@ import { id } from "date-fns/locale";
 import Image from "next/image";
 import { Landmark, Users, BookOpen, Trophy, Megaphone, Building2, Sparkles, MapPin, Clock } from "lucide-react";
 import ScrollReveal from "@/components/ScrollReveal";
+import { getPrestasiCount } from "@/lib/prestasi";
 
 export const dynamic = "force-dynamic";
 
@@ -18,6 +19,7 @@ export default async function HomePage() {
   const komisariatCount = await prisma.tbl_kelas.count();
   const anggotaCount = await prisma.tbl_siswa.count();
   const karyaCount = await prisma.tbl_files.count();
+  const prestasiCount = await getPrestasiCount();
   const latestNews = await prisma.tbl_tulisan.findMany({
     take: 4,
     orderBy: { tulisan_tanggal: "desc" },
@@ -38,8 +40,8 @@ export default async function HomePage() {
   const stats = [
     { value: komisariatCount.toString(), label: "Komisariat", icon: <Landmark size={40} color="#041C3F" /> },
     { value: anggotaCount.toString() + "+", label: "Anggota Aktif", icon: <Users size={40} color="#041C3F" /> },
-    { value: karyaCount.toString() + "+", label: "Karya Tulis", icon: <BookOpen size={40} color="#041C3F" /> },
-    { value: "30+", label: "Prestasi", icon: <Trophy size={40} color="#041C3F" /> },
+    { value: karyaCount > 0 ? karyaCount.toString() + "+" : "0", label: "Karya Tulis", icon: <BookOpen size={40} color="#041C3F" /> },
+    { value: prestasiCount > 0 ? prestasiCount.toString() + "+" : "0", label: "Prestasi", icon: <Trophy size={40} color="#041C3F" /> },
   ];
 
   return (

@@ -2,9 +2,11 @@ import { prisma } from "@/lib/prisma";
 import { editKategori } from "../../actions";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import SubmitButton from "@/components/SubmitButton";
 
-export default async function EditKategoriPage({ params }: { params: { id: string } }) {
-  const id = parseInt(params.id);
+export default async function EditKategoriPage({ params }: { params: Promise<{ id: string }> }) {
+  const { id: idStr } = await params;
+  const id = parseInt(idStr);
   const kategori = await prisma.tbl_kategori.findUnique({
     where: { kategori_id: id },
   });

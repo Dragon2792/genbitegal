@@ -1,23 +1,24 @@
 import { prisma } from "@/lib/prisma";
 import {
   Newspaper, Calendar, Image as ImageIcon, GraduationCap,
-  Megaphone, Inbox, Eye, FileText, MessageSquare, Users, MessageCircle, Monitor
+  Megaphone, Inbox, Eye, FileText, MessageSquare, Users, MessageCircle, Monitor, Trophy
 } from "lucide-react";
 import Link from "next/link";
 import VisitorChart from "./VisitorChart";
+import { getPrestasiCount } from "@/lib/prestasi";
 
 // Browser icon colors map
 const browserConfig: Record<string, { color: string; bg: string; label: string }> = {
-  Chrome:             { color: "#fff", bg: "#1da1f2", label: "Chrome" },
-  Mozilla:            { color: "#fff", bg: "#e53e3e", label: "Mozilla Firefox" },
-  Firefox:            { color: "#fff", bg: "#e53e3e", label: "Firefox" },
-  Googlebot:          { color: "#fff", bg: "#48bb78", label: "Googlebot" },
-  Opera:              { color: "#fff", bg: "#ed8936", label: "Opera" },
-  Safari:             { color: "#fff", bg: "#667eea", label: "Safari" },
-  Bing:               { color: "#fff", bg: "#0078d4", label: "Bing Bot" },
-  YandexBot:          { color: "#fff", bg: "#fc8001", label: "Yandex Bot" },
-  "Internet Explorer":{ color: "#fff", bg: "#0078d4", label: "Internet Explorer" },
-  Other:              { color: "#fff", bg: "#718096", label: "Lainnya" },
+  Chrome: { color: "#fff", bg: "#1da1f2", label: "Chrome" },
+  Mozilla: { color: "#fff", bg: "#e53e3e", label: "Mozilla Firefox" },
+  Firefox: { color: "#fff", bg: "#e53e3e", label: "Firefox" },
+  Googlebot: { color: "#fff", bg: "#48bb78", label: "Googlebot" },
+  Opera: { color: "#fff", bg: "#ed8936", label: "Opera" },
+  Safari: { color: "#fff", bg: "#667eea", label: "Safari" },
+  Bing: { color: "#fff", bg: "#0078d4", label: "Bing Bot" },
+  YandexBot: { color: "#fff", bg: "#fc8001", label: "Yandex Bot" },
+  "Internet Explorer": { color: "#fff", bg: "#0078d4", label: "Internet Explorer" },
+  Other: { color: "#fff", bg: "#718096", label: "Lainnya" },
 };
 
 export default async function DashboardPage() {
@@ -35,6 +36,7 @@ export default async function DashboardPage() {
   const totalTestimoni = await prisma.tbl_testimoni.count();
   const totalKomentar = await prisma.tbl_komentar.count();
   const totalPengguna = await prisma.tbl_pengguna.count();
+  const totalPrestasi = await getPrestasiCount();
   const popularPosts = await prisma.tbl_tulisan.findMany({
     orderBy: { tulisan_views: "desc" },
     take: 10,
@@ -79,7 +81,8 @@ export default async function DashboardPage() {
     { label: "Anggota", value: totalAnggota, icon: <GraduationCap size={22} />, color: "#f59e0b", bg: "#fffbeb", href: "/admin/anggota" },
     { label: "Pengumuman", value: totalPengumuman, icon: <Megaphone size={22} />, color: "#ef4444", bg: "#fef2f2", href: "/admin/pengumuman" },
     { label: "Inbox", value: totalInbox, icon: <Inbox size={22} />, color: "#0ea5e9", bg: "#f0f9ff", href: "/admin/inbox" },
-    { label: "Files", value: totalFiles, icon: <FileText size={22} />, color: "#6366f1", bg: "#eef2ff", href: "/admin/files" },
+    { label: "Karya Tulis / File", value: totalFiles, icon: <FileText size={22} />, color: "#6366f1", bg: "#eef2ff", href: "/admin/files" },
+    { label: "Prestasi", value: totalPrestasi, icon: <Trophy size={22} />, color: "#eab308", bg: "#fefce8", href: "/admin/prestasi" },
     { label: "Testimoni", value: totalTestimoni, icon: <MessageSquare size={22} />, color: "#ec4899", bg: "#fdf2f8", href: "/admin/testimoni" },
     { label: "Komentar", value: totalKomentar, icon: <MessageCircle size={22} />, color: "#14b8a6", bg: "#f0fdfa", href: "/admin/komentar" },
     { label: "Pengguna", value: totalPengguna, icon: <Users size={22} />, color: "#f97316", bg: "#fff7ed", href: "/admin/pengguna" },

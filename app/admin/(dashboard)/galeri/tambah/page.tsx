@@ -1,6 +1,7 @@
 import { addGaleri } from "../actions";
 import Link from "next/link";
 import { prisma } from "@/lib/prisma";
+import SubmitButton from "@/components/SubmitButton";
 
 export default async function TambahGaleriPage() {
   const albums = await prisma.tbl_album.findMany();

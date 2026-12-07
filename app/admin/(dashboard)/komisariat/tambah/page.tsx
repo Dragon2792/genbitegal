@@ -1,6 +1,7 @@
 import { addKomisariat } from "../actions";
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
+import SubmitButton from "@/components/SubmitButton";
 
 export default function TambahKomisariatPage() {
   return (

@@ -9,7 +9,7 @@ import {
   LayoutDashboard, Newspaper, Calendar, Camera, 
   GraduationCap, Megaphone, Inbox, LogOut, Tags, 
   Users, FileText, MessageSquare, MessageCircle, ChevronDown, ChevronRight, Building,
-  UserCheck, ExternalLink, Network
+  UserCheck, ExternalLink, Network, Trophy
 } from "lucide-react";
 
 export default function AdminSidebar({ session, onNavigate }: { session: any; onNavigate?: () => void }) {
@@ -47,8 +47,13 @@ export default function AdminSidebar({ session, onNavigate }: { session: any; on
       children: [
         { label: "Album", href: "/admin/album", icon: <Camera size={16} /> },
         { label: "Galeri Foto", href: "/admin/galeri", icon: <Camera size={16} /> },
-        { label: "Download", href: "/admin/files", icon: <FileText size={16} /> },
+        { label: "Karya Tulis / Download", href: "/admin/files", icon: <FileText size={16} /> },
       ]
+    },
+    {
+      label: "Prestasi",
+      href: "/admin/prestasi",
+      icon: <Trophy size={18} />,
     },
     {
       label: "Keanggotaan",

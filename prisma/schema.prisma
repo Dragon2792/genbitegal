@@ -217,3 +217,14 @@ model tbl_tulisan {
   @@index([tulisan_kategori_id], map: "tulisan_kategori_id")
   @@index([tulisan_pengguna_id], map: "tulisan_pengguna_id")
 }
+
+model tbl_prestasi {
+  prestasi_id        Int       @id @default(autoincrement())
+  prestasi_judul     String?   @db.VarChar(200)
+  prestasi_peraih    String?   @db.VarChar(120)
+  prestasi_tingkat   String?   @db.VarChar(50)
+  prestasi_tahun     String?   @db.VarChar(10)
+  prestasi_deskripsi String?   @db.Text
+  prestasi_foto      String?   @db.Text
+  prestasi_tanggal   DateTime? @default(now()) @db.Timestamp(0)
+}

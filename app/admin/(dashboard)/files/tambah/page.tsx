@@ -1,5 +1,6 @@
 import { addFile } from "../actions";
 import Link from "next/link";
+import SubmitButton from "@/components/SubmitButton";
 
 export default function TambahFilePage() {
   return (

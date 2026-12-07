@@ -29,6 +29,9 @@ export async function addFile(formData: FormData) {
   });
 
   revalidatePath("/admin/files");
+  revalidatePath("/admin/dashboard");
+  revalidatePath("/download");
+  revalidatePath("/");
   redirect("/admin/files");
 }
 
@@ -43,4 +46,7 @@ export async function deleteFile(id: number) {
   });
   
   revalidatePath("/admin/files");
+  revalidatePath("/admin/dashboard");
+  revalidatePath("/download");
+  revalidatePath("/");
 }

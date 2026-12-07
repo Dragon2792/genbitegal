@@ -2,6 +2,7 @@ import { editPengumuman } from "../../actions";
 import Link from "next/link";
 import { prisma } from "@/lib/prisma";
 import { redirect } from "next/navigation";
+import SubmitButton from "@/components/SubmitButton";
 
 export default async function EditPengumumanPage({ params }: { params: Promise<{ id: string }> }) {
   const resolvedParams = await params;
