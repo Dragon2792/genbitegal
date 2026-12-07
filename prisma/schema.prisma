@@ -198,6 +198,9 @@ model tbl_pengurus {
   pengurus_is_ketua Int     @default(0)
   pengurus_foto     String? @db.Text
   pengurus_urutan   Int     @default(0)
+  pengurus_siswa_id Int?
+
+  @@index([pengurus_siswa_id])
 }
 
 model tbl_tulisan {

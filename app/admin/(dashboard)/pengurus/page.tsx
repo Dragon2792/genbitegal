@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Edit2, PlusCircle, User } from "lucide-react";
+import { Edit2, Link2, PlusCircle, User } from "lucide-react";
 import DeleteButton from "@/components/DeleteButton";
 import { getStorageUrl } from "@/lib/storageUrl";
 import { getAllPengurus, KELOMPOK_OPTIONS, type Pengurus } from "@/lib/pengurus";
@@ -64,7 +64,14 @@ export default async function PengurusAdminPage() {
                         )}
                       </div>
                     </td>
-                    <td className="px-6 py-3 font-medium text-gray-800">{p.pengurus_nama}</td>
+                    <td className="px-6 py-3 font-medium text-gray-800">
+                      <div>{p.pengurus_nama}</div>
+                      {p.pengurus_siswa_id && (
+                        <span className="inline-flex items-center gap-1 mt-1 px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-[11px] font-medium">
+                          <Link2 size={10} /> Terhubung Anggota
+                        </span>
+                      )}
+                    </td>
                     <td className="px-6 py-3 text-gray-600">
                       {p.pengurus_is_ketua === 1 ? (
                         <span className="px-2 py-0.5 rounded-full bg-amber-100 text-amber-700 text-xs font-semibold">Mentri</span>

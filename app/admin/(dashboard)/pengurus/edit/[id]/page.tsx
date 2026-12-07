@@ -1,14 +1,14 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { ChevronRight } from "lucide-react";
-import { DIVISI_OPTIONS, KELOMPOK_OPTIONS, getAllPengurus } from "@/lib/pengurus";
+import { DIVISI_OPTIONS, KELOMPOK_OPTIONS, getAllPengurus, getAnggotaOptions } from "@/lib/pengurus";
 import { editPengurus } from "../../actions";
 import PengurusForm from "../../PengurusForm";
 
 export default async function EditPengurusPage({ params }: { params: Promise<{ id: string }> }) {
   const { id: idStr } = await params;
   const id = parseInt(idStr);
-  const all = await getAllPengurus();
+  const [all, anggotaOptions] = await Promise.all([getAllPengurus(), getAnggotaOptions()]);
   const pengurus = all.find((p) => p.pengurus_id === id);
   if (!pengurus) redirect("/admin/pengurus");
 
@@ -32,6 +32,7 @@ export default async function EditPengurusPage({ params }: { params: Promise<{ i
           action={editPengurus.bind(null, id)}
           kelompokOptions={KELOMPOK_OPTIONS}
           divisiOptions={divisi}
+          anggotaOptions={anggotaOptions}
           initial={pengurus}
         />
       </div>

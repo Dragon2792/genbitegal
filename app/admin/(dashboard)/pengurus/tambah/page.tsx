@@ -1,11 +1,11 @@
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
-import { DIVISI_OPTIONS, KELOMPOK_OPTIONS, getAllPengurus } from "@/lib/pengurus";
+import { DIVISI_OPTIONS, KELOMPOK_OPTIONS, getAllPengurus, getAnggotaOptions } from "@/lib/pengurus";
 import { addPengurus } from "../actions";
 import PengurusForm from "../PengurusForm";
 
 export default async function TambahPengurusPage() {
-  const all = await getAllPengurus();
+  const [all, anggotaOptions] = await Promise.all([getAllPengurus(), getAnggotaOptions()]);
   const divisi = Array.from(new Set([...DIVISI_OPTIONS, ...all.map((p) => p.pengurus_divisi).filter(Boolean) as string[]]));
 
   return (
@@ -22,7 +22,12 @@ export default async function TambahPengurusPage() {
         <div className="px-6 py-5 border-b border-gray-100">
           <h2 className="text-lg font-bold text-gray-800">Tambah Pengurus</h2>
         </div>
-        <PengurusForm action={addPengurus} kelompokOptions={KELOMPOK_OPTIONS} divisiOptions={divisi} />
+        <PengurusForm
+          action={addPengurus}
+          kelompokOptions={KELOMPOK_OPTIONS}
+          divisiOptions={divisi}
+          anggotaOptions={anggotaOptions}
+        />
       </div>
     </div>
   );

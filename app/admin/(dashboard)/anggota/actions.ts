@@ -52,6 +52,8 @@ export async function addAnggota(formData: FormData) {
 
   revalidatePath("/admin/anggota");
   revalidatePath("/anggota");
+  revalidatePath("/admin/pengurus");
+  revalidatePath("/struktur");
   revalidatePath("/");
   redirect("/admin/anggota");
 }
@@ -107,6 +109,8 @@ export async function editAnggota(id: number, formData: FormData) {
 
   revalidatePath("/admin/anggota");
   revalidatePath("/anggota");
+  revalidatePath("/admin/pengurus");
+  revalidatePath("/struktur");
   revalidatePath("/");
   redirect("/admin/anggota");
 }
@@ -122,12 +126,27 @@ export async function deleteAnggota(id: number) {
     deleteFileLocal(anggota.siswa_photo, "images");
   }
 
+  try {
+    await prisma.tbl_pengurus.updateMany({
+      where: { pengurus_siswa_id: id },
+      data: {
+        pengurus_siswa_id: null,
+        pengurus_nama: anggota?.siswa_nama || undefined,
+        pengurus_foto: null,
+      },
+    });
+  } catch {
+    // Abaikan jika tabel tbl_pengurus belum dibuat
+  }
+
   await prisma.tbl_siswa.delete({
     where: { siswa_id: id },
   });
 
   revalidatePath("/admin/anggota");
   revalidatePath("/anggota");
+  revalidatePath("/admin/pengurus");
+  revalidatePath("/struktur");
   revalidatePath("/");
 }
 
@@ -346,6 +365,8 @@ export async function importAnggota(
 
     revalidatePath("/admin/anggota");
     revalidatePath("/anggota");
+    revalidatePath("/admin/pengurus");
+    revalidatePath("/struktur");
     revalidatePath("/");
 
     const summaryParts: string[] = [];
